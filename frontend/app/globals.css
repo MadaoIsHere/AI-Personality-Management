@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Design tokens — "Daily Ledger" theme
+  Primary: deep navy-teal (#16324F) — focus, structure, trust
+  Accent:  warm amber (#E8A33D)     — AI moments, highlights, streaks
+  Sage:    muted sage green (#5B8C7B) — goals, growth, completion
+  Background: warm paper off-white (#FAFAF8) light / ink navy dark
+*/
+
+@layer base {
+  :root {
+    --background: 60 20% 98%;
+    --foreground: 220 20% 12%;
+
+    --card: 60 30% 99%;
+    --card-foreground: 220 20% 12%;
+
+    --primary: 205 52% 20%;
+    --primary-foreground: 60 20% 98%;
+
+    --secondary: 205 20% 93%;
+    --secondary-foreground: 205 52% 20%;
+
+    --accent: 37 78% 58%;
+    --accent-foreground: 220 20% 12%;
+
+    --sage: 157 22% 40%;
+    --sage-foreground: 60 20% 98%;
+
+    --muted: 60 10% 93%;
+    --muted-foreground: 220 10% 40%;
+
+    --destructive: 6 78% 52%;
+    --destructive-foreground: 60 20% 98%;
+
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 205 52% 20%;
+
+    --radius: 0.65rem;
+  }
+
+  .dark {
+    --background: 222 24% 8%;
+    --foreground: 60 10% 92%;
+
+    --card: 222 22% 11%;
+    --card-foreground: 60 10% 92%;
+
+    --primary: 205 55% 65%;
+    --primary-foreground: 222 24% 8%;
+
+    --secondary: 222 18% 16%;
+    --secondary-foreground: 60 10% 92%;
+
+    --accent: 37 78% 58%;
+    --accent-foreground: 222 24% 8%;
+
+    --sage: 157 30% 55%;
+    --sage-foreground: 222 24% 8%;
+
+    --muted: 222 16% 16%;
+    --muted-foreground: 220 10% 65%;
+
+    --destructive: 6 70% 55%;
+    --destructive-foreground: 60 10% 92%;
+
+    --border: 222 16% 20%;
+    --input: 222 16% 20%;
+    --ring: 205 55% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+}
+
+@layer utilities {
+  .ledger-divider {
+    background-image: repeating-linear-gradient(
+      to right,
+      hsl(var(--border)) 0,
+      hsl(var(--border)) 6px,
+      transparent 6px,
+      transparent 12px
+    );
+    height: 1px;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 999px; }
+}
